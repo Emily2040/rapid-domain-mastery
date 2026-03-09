@@ -1,0 +1,344 @@
+[
+  {
+    "name": "OpenAI Codex",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "AGENTS.md"
+    ],
+    "skills": [
+      ".agents/skills/<name>/SKILL.md",
+      ".codex/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Use AGENTS.md for durable repo guidance and Agent Skills for on-demand workflows."
+  },
+  {
+    "name": "Anthropic Claude Code",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "CLAUDE.md"
+    ],
+    "skills": [
+      ".claude/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Claude Code natively supports skills and persistent project memory via CLAUDE.md."
+  },
+  {
+    "name": "Google Antigravity",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      ".agent/rules/*.md",
+      "~/.gemini/GEMINI.md"
+    ],
+    "skills": [
+      "Install via /skills or skills.sh"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native-with-manual-install",
+    "notes": "Antigravity supports rules, skills, and MCP. Manual skill install is safer than hardcoding an unverified project path."
+  },
+  {
+    "name": "Google Gemini CLI",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "GEMINI.md",
+      "AGENTS.md via context.fileName config"
+    ],
+    "skills": [
+      "Install via gemini skills list / /skills / skills.sh"
+    ],
+    "mcp": true,
+    "custom_agents": false,
+    "status": "native-with-manual-install",
+    "notes": "Gemini CLI has first-class context files and skill discovery commands; the stable project skill path is less clearly documented than the command-driven flow."
+  },
+  {
+    "name": "GitHub Copilot (coding agent / CLI / agent mode)",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "AGENTS.md",
+      ".github/copilot-instructions.md",
+      ".github/instructions/*.instructions.md"
+    ],
+    "skills": [
+      ".github/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Copilot also supports custom agents via .github/agents/*.agent.md."
+  },
+  {
+    "name": "Cursor",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      ".cursor/rules/*.mdc",
+      "AGENTS.md via compatibility"
+    ],
+    "skills": [
+      ".claude/skills/<name>/SKILL.md",
+      ".agents/skills/<name>/SKILL.md (compatibility)"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native-via-compatible-layout",
+    "notes": "Cursor supports its own rules format and also loads compatible skill directories."
+  },
+  {
+    "name": "OpenCode",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "AGENTS.md",
+      "~/.config/opencode/AGENTS.md",
+      "CLAUDE.md fallback"
+    ],
+    "skills": [
+      ".opencode/skills/<name>/SKILL.md",
+      ".claude/skills/<name>/SKILL.md",
+      ".agents/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "OpenCode supports both native and compatibility skill locations."
+  },
+  {
+    "name": "Windsurf",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "AGENTS.md",
+      ".windsurf/rules/*.md"
+    ],
+    "skills": [
+      "Skills supported; use UI/manual import or compatible install flow"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native-with-manual-install",
+    "notes": "Windsurf clearly documents AGENTS.md, rules, workflows, skills, and MCP."
+  },
+  {
+    "name": "Kiro",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      ".kiro/steering/*.md"
+    ],
+    "skills": [
+      ".kiro/skills/<name>/SKILL.md",
+      "import from local folder or GitHub"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Kiro also has Powers, which are broader bundles of steering, validation, and MCP."
+  },
+  {
+    "name": "Cline",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      ".clinerules/",
+      ".clinerules/workflows/"
+    ],
+    "skills": [
+      ".cline/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Cline documents explicit project and global storage for rules, workflows, and skills."
+  },
+  {
+    "name": "Roo Code",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "Rules/modes configuration"
+    ],
+    "skills": [
+      ".roo/skills/<name>/SKILL.md",
+      ".agents/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Roo Code follows the Agent Skills format with project, global, and mode-specific locations."
+  },
+  {
+    "name": "Augment",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "skills": [
+      ".augment/skills/<name>/SKILL.md",
+      ".claude/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Augment auto-loads skills from native and Claude-compatible locations."
+  },
+  {
+    "name": "Goose",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      ".goosehints",
+      "persistent instructions"
+    ],
+    "skills": [
+      ".goose/skills/<name>/SKILL.md",
+      ".agents/skills/<name>/SKILL.md",
+      ".claude/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Goose explicitly documents compatibility with Agent Skills and Claude-compatible locations."
+  },
+  {
+    "name": "OpenHands",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "AGENTS.md"
+    ],
+    "skills": [
+      ".agents/skills/*.md (OpenHands skill files)"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native-but-different-skill-format",
+    "notes": "OpenHands uses always-on AGENTS.md plus on-demand skill files in a different format than folder-based Agent Skills."
+  },
+  {
+    "name": "Factory / Droid",
+    "verification_level": "official-docs-plus-ecosystem-name",
+    "persistent_guidance": [
+      "Agent/rule files in Factory ecosystem"
+    ],
+    "skills": [
+      ".factory/skills/<name>/SKILL.md"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "native",
+    "notes": "Factory documents skills and plugins; the Agent Skills directory refers to this ecosystem as Droid."
+  },
+  {
+    "name": "Amazon Q Developer / Q CLI (legacy transition)",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      ".amazonq/rules/*.md"
+    ],
+    "skills": [
+      "No current native Agent Skills flow verified in this pass; prefer Kiro migration"
+    ],
+    "mcp": true,
+    "custom_agents": true,
+    "status": "manual-legacy",
+    "notes": "Q CLI transitioned into Kiro CLI. Keep only a legacy compatibility note unless you still operate Q."
+  },
+  {
+    "name": "Continue",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "No native AGENTS.md/Agent Skills support verified"
+    ],
+    "skills": [
+      "Manual prompt adapter only"
+    ],
+    "mcp": true,
+    "custom_agents": false,
+    "status": "manual",
+    "notes": "Continue clearly supports MCP-driven tool use in Agent mode, but native skills/AGENTS support was not confirmed in this pass."
+  },
+  {
+    "name": "Aider",
+    "verification_level": "official-docs",
+    "persistent_guidance": [
+      "CONVENTIONS.md via /read or aider config"
+    ],
+    "skills": [
+      "Manual conventions adapter only"
+    ],
+    "mcp": false,
+    "custom_agents": false,
+    "status": "manual",
+    "notes": "Aider supports conventions files and configuration, but native Agent Skills/AGENTS integration was not confirmed in this pass."
+  },
+  {
+    "name": "AMP",
+    "verification_level": "agent-skills-directory",
+    "persistent_guidance": [
+      "Unknown in this pass"
+    ],
+    "skills": [
+      "Agent Skills directory advertises support"
+    ],
+    "mcp": null,
+    "custom_agents": null,
+    "status": "directory-listed",
+    "notes": "Listed by skills.sh as a compatible client, not independently verified here."
+  },
+  {
+    "name": "ClawdBot",
+    "verification_level": "agent-skills-directory",
+    "persistent_guidance": [
+      "Unknown in this pass"
+    ],
+    "skills": [
+      "Agent Skills directory advertises support"
+    ],
+    "mcp": null,
+    "custom_agents": null,
+    "status": "directory-listed",
+    "notes": "Listed by skills.sh as a compatible client, not independently verified here."
+  },
+  {
+    "name": "Kilo",
+    "verification_level": "agent-skills-directory",
+    "persistent_guidance": [
+      "Unknown in this pass"
+    ],
+    "skills": [
+      "Agent Skills directory advertises support"
+    ],
+    "mcp": null,
+    "custom_agents": null,
+    "status": "directory-listed",
+    "notes": "Listed by skills.sh as a compatible client, not independently verified here."
+  },
+  {
+    "name": "Trae",
+    "verification_level": "agent-skills-directory",
+    "persistent_guidance": [
+      "Unknown in this pass"
+    ],
+    "skills": [
+      "Agent Skills directory advertises support"
+    ],
+    "mcp": null,
+    "custom_agents": null,
+    "status": "directory-listed",
+    "notes": "Listed by skills.sh as a compatible client, not independently verified here."
+  },
+  {
+    "name": "VS Code (generic skills client listing)",
+    "verification_level": "agent-skills-directory",
+    "persistent_guidance": [
+      "Varies by extension/provider"
+    ],
+    "skills": [
+      "Agent Skills directory advertises support"
+    ],
+    "mcp": null,
+    "custom_agents": null,
+    "status": "directory-listed",
+    "notes": "Treat this as an ecosystem indicator, not a single official implementation."
+  }
+]

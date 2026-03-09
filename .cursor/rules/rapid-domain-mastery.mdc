@@ -1,0 +1,23 @@
+---
+description: Use the rapid-domain-mastery workflow for source-heavy learning, literature onboarding, qualifying exam prep, and deep diagnostic tutoring.
+globs:
+  - "**/*"
+alwaysApply: false
+---
+
+# Rapid Domain Mastery (Cursor rule)
+
+When the user wants to learn or map an unfamiliar field from many sources:
+- prefer the `rapid-domain-mastery` skill if available
+- otherwise follow the same canonical workflow from `.agents/skills/rapid-domain-mastery/`
+
+Core priorities:
+- audit corpus quality first
+- extract expert mental models
+- map real disagreements
+- expose hidden assumptions
+- build prerequisite ladders
+- generate diagnostic questions
+- use tutor mode for interactive correction
+
+Do not reduce this workflow to a plain summary.

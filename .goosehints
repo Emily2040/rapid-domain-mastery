@@ -1,0 +1,13 @@
+Use the `rapid-domain-mastery` skill for source-heavy learning, field mapping, qualifying exam prep, literature onboarding, and deep diagnostic tutoring.
+
+Prefer:
+- corpus audit
+- mental model extraction
+- debate mapping
+- assumption mining
+- prerequisite ladders
+- diagnostic questions
+- interactive tutor loop
+
+Avoid using that skill for simple summaries.
+Canonical skill semantics live under `.agents/skills/rapid-domain-mastery/`.
