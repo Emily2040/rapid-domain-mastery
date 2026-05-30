@@ -1,0 +1,29 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Compile Python scripts
+        run: |
+          python -m py_compile scripts/*.py .agents/skills/rapid-domain-mastery/scripts/*.py
+
+      - name: Validate pack structure
+        run: python scripts/validate_pack.py
+
+      - name: Check local Markdown links
+        run: python scripts/check_local_links.py

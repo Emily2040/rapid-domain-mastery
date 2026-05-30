@@ -2,6 +2,8 @@
 
 This repository uses `AGENTS.md` as the canonical project guidance file and keeps Gemini-specific context thin.
 
+@AGENTS.md
+
 ## Use this context for
 - repository purpose
 - source-of-truth locations
