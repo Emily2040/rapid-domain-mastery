@@ -10,3 +10,5 @@ This pack was updated against:
 
 This file is intentionally high-level.
 The human-facing answer that delivered this pack cites the live web sources directly.
+
+For the current in-repository evidence ledger, see `support/evidence.md`.

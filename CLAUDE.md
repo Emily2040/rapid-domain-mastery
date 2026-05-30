@@ -2,6 +2,8 @@
 
 This repository uses `AGENTS.md` as the durable project-wide source of truth.
 
+@AGENTS.md
+
 For Claude Code:
 - persistent project guidance lives here and in `AGENTS.md`
 - reusable workflow lives in `.claude/skills/rapid-domain-mastery/`

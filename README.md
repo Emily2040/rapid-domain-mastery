@@ -1,10 +1,12 @@
 # Rapid Domain Mastery
 
-**A universal Agent Skill for deep, multi-source learning across 18+ AI coding agents.**
+**A portable Agent Skill for deep, multi-source learning across major AI coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-green.svg)](https://skills.sh)
-[![Agents](https://img.shields.io/badge/Agents-18%2B-orange.svg)](#supported-agents)
+[![Validation](https://img.shields.io/badge/Validation-local_pack_checks-blueviolet.svg)](#validation)
+
+![Rapid Domain Mastery workflow infographic](docs/assets/rapid-domain-mastery-hero.png)
 
 ---
 
@@ -28,7 +30,13 @@ Every claim is tagged with epistemic labels (`[Consensus]`, `[Debate]`, `[Open]`
 
 ## Supported Agents
 
-This repository ships with verified support for the following agents and platforms.
+This repository ships with native, compatibility, and manual adapters for the following agents and platforms. Support levels are deliberately tiered:
+
+- **native**: the repo includes a host-specific skill path or documented first-class mechanism.
+- **native-compatible**: the repo includes a compatible path or wrapper, but host behavior should be smoke-tested before broad claims.
+- **native-manual-install**: the host supports the workflow concept, but users should import or install it through that host's documented flow.
+- **manual**: the repo provides a prompt/conventions adapter, not native Agent Skills loading.
+- **directory-listed**: listed by the Agent Skills ecosystem, but not independently vendor-verified here.
 
 | Agent | Support Level | Mechanism |
 | :--- | :--- | :--- |
@@ -51,27 +59,59 @@ This repository ships with verified support for the following agents and platfor
 | Continue | manual | `adapters/continue/` |
 | Aider | manual | `adapters/aider/` |
 
-Additional agents listed by the [Agent Skills directory](https://skills.sh) (AMP, ClawdBot, Kilo, Trae, VS Code) are expected to be compatible but were not independently verified. See [`VERIFIED-SUPPORT-MATRIX.md`](VERIFIED-SUPPORT-MATRIX.md) for the full breakdown.
+Additional agents listed by the [Agent Skills directory](https://skills.sh) (AMP, ClawdBot, Kilo, Trae, VS Code) are ecosystem compatibility signals, not file-path-level verification. See [`VERIFIED-SUPPORT-MATRIX.md`](VERIFIED-SUPPORT-MATRIX.md) and [`support/evidence.md`](support/evidence.md) for the full breakdown.
 
 ## Quick Start
 
-**Option 1 — Clone into your project:**
+Do not clone this whole repository into a generic `.skills/` folder. The host needs the skill files at the path it actually loads.
+
+**Option 1 — Codex / AGENTS-compatible projects:**
 
 ```bash
-git clone https://github.com/Emily2040/rapid-domain-mastery.git .skills/rapid-domain-mastery
+git clone https://github.com/Emily2040/rapid-domain-mastery.git /tmp/rapid-domain-mastery
+mkdir -p .agents/skills
+cp -R /tmp/rapid-domain-mastery/.agents/skills/rapid-domain-mastery .agents/skills/
+cp /tmp/rapid-domain-mastery/AGENTS.md .
 ```
 
-**Option 2 — Install via skills.sh (where supported):**
+**Option 2 — Claude Code:**
+
+```bash
+git clone https://github.com/Emily2040/rapid-domain-mastery.git /tmp/rapid-domain-mastery
+mkdir -p .claude/skills
+cp -R /tmp/rapid-domain-mastery/.claude/skills/rapid-domain-mastery .claude/skills/
+cp /tmp/rapid-domain-mastery/CLAUDE.md .
+```
+
+**Option 3 — GitHub Copilot coding agent:**
+
+```bash
+git clone https://github.com/Emily2040/rapid-domain-mastery.git /tmp/rapid-domain-mastery
+mkdir -p .github/skills
+cp -R /tmp/rapid-domain-mastery/.github/skills/rapid-domain-mastery .github/skills/
+cp /tmp/rapid-domain-mastery/.github/copilot-instructions.md .github/
+```
+
+**Option 4 — Install via skills.sh where the package is listed and your client supports it:**
 
 ```bash
 skills install rapid-domain-mastery
 ```
 
-**Option 3 — Copy the files you need:**
+**Option 5 — Copy the files you need manually:**
 
 1. Copy `AGENTS.md` and `.agents/skills/rapid-domain-mastery/` into your project root.
 2. Add the thin wrapper for your agent (e.g., `CLAUDE.md`, `.cursor/rules/`, `.kiro/steering/`).
 3. Done.
+
+## Example Prompt
+
+```text
+Use rapid-domain-mastery on this corpus of papers, docs, and notes.
+I need a field map, the 3-5 core expert mental models, real debates,
+hidden assumptions, prerequisite ladder, diagnostic questions, and a
+two-week study sprint.
+```
 
 ## Repository Structure
 
@@ -109,11 +149,14 @@ skills install rapid-domain-mastery
 │
 ├── .claude/ .cursor/ .kiro/ ...       # Agent-specific mirrors & wrappers
 ├── adapters/                          # Manual adapters (Aider, Continue, etc.)
+├── docs/assets/                       # README and documentation images
+├── .github/workflows/                 # Pack validation CI
 ├── interop/                           # A2A / ACP / MCP interop notes
 ├── scripts/                           # Repo-level maintenance scripts
 │   ├── validate_pack.py               # Mirror parity + structural checks
 │   ├── sync_adapters.py               # Sync canonical → all mirrors
-│   └── corpus_inventory.py            # Inventory helper
+│   ├── check_local_links.py            # Markdown local-link checker
+│   └── corpus_inventory.py             # Inventory helper
 └── support/                           # Verification metadata
     ├── support-matrix.json
     ├── support-matrix.csv
@@ -126,11 +169,13 @@ Run the built-in validation to confirm all mirrors are in sync and structural ru
 
 ```bash
 python3 scripts/validate_pack.py
+python3 scripts/check_local_links.py
 ```
 
 To re-sync all agent mirrors from the canonical source after making changes:
 
 ```bash
+python3 scripts/sync_adapters.py --dry-run
 python3 scripts/sync_adapters.py
 python3 scripts/validate_pack.py   # always validate after sync
 ```
@@ -141,6 +186,7 @@ python3 scripts/validate_pack.py   # always validate after sync
 | :--- | :--- |
 | [`VERIFIED-SUPPORT-MATRIX.md`](VERIFIED-SUPPORT-MATRIX.md) | Full agent support matrix with verification sources |
 | [`INSTALL-BY-AGENT.md`](INSTALL-BY-AGENT.md) | Per-agent installation instructions |
+| [`support/evidence.md`](support/evidence.md) | Public evidence ledger for compatibility claims |
 | [`STANDARDS.md`](STANDARDS.md) | Design standards and conventions used |
 | [`MCP-RECOMMENDATIONS.md`](MCP-RECOMMENDATIONS.md) | Recommended MCP servers for enhanced workflows |
 | [`interop/A2A-ACP-MCP.md`](interop/A2A-ACP-MCP.md) | Agent-to-Agent and protocol interop notes |
